@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vexy • Ticket — Лучший бот для тикетов и заявок в Discord</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <a href="#" class="brand">
+      <div class="brand-icon">VT</div>
+      <span>Vexy • Ticket</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#features">О боте</a>
+      <a href="#preview">Конструктор</a>
+      <a href="#commands">Команды</a>
+      <a href="#premium">Premium</a>
+      <a href="terms.html">Документация</a>
+      <a href="https://discord.gg" target="_blank">Помощь</a>
+    </nav>
+    <div style="display:flex; gap:10px;">
+      <a href="https://discord.gg/bZfzPpHAay" target="_blank" class="btn-ghost">Сервер поддержки</a>
+      <a href="https://discord.com/oauth2/authorize?client_id=1584950569657958522&permissions=8&integration_type=0&scope=bot+applications.commands" target="_blank" class="btn-dark">Добавить →</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="preview">
+  <div class="pill"><span>Vexy • Ticket v2.5</span> — Поддержка Discord Components V2 уже доступна</div>
+  <h1>Лучший бот для<br><span class="grad">тикетов и заявок</span></h1>
+  <p>Современная система поддержки, интерактивные панели Components V2, анкеты в каналы, выдача ролей и авто-транскрипты. Настраивается за 2 минуты без сложных команд.</p>
+
+  <div class="hero-actions">
+    <a href="https://discord.com/oauth2/authorize?client_id=1584950569657958522&permissions=8&integration_type=0&scope=bot+applications.commands" target="_blank" class="btn-dark" style="padding:13px 26px; font-size:15px;">Добавить бесплатно</a>
+    <a href="#demo-window" class="btn-ghost" style="padding:13px 24px; font-size:15px;">Попробовать меню →</a>
+  </div>
+
+  <div class="preview-stage" id="demo-window">
+    <div class="status-chip"><span class="dot-online"></span> Vexy • Ticket • Online • Отклик 18 ms • Components V2</div>
+
+    <div class="app-window" id="appWin">
+      <aside class="app-sidebar">
+        <div class="win-title">
+          <strong>Vexy • Ticket</strong>
+          <small>Панель управления v2.5</small>
+        </div>
+        <input type="text" class="search-box" id="modSearch" placeholder="🔍 Поиск функции..." oninput="filterMods()" />
+        <button class="tab-btn active" onclick="switchTab('tickets', this)">📩 Тикеты</button>
+        <button class="tab-btn" onclick="switchTab('embed', this)">🎨 Components V2</button>
+        <button class="tab-btn" onclick="switchTab('staff', this)">🛡️ Модерация</button>
+        <button class="tab-btn" onclick="switchTab('premium', this)">👑 Premium</button>
+        <button class="tab-btn" onclick="switchTab('commands', this)">⌨️ Все команды</button>
+</aside>
+
+      <div class="app-main">
+        <div>
+          <div class="app-header">
+            <h3 id="tabTitle">📩 Система тикетов</h3>
+            <span style="font-size:12px; color:#38bdf8;">Нажмите на карточку, чтобы переключить</span>
+          </div>
+          <div class="cards-grid" id="cardsGrid"></div>
+               <div id="livePreviewBox" style="display:none; margin-top:16px; background:rgba(11,17,30,0.85); border:1px solid rgba(56,189,248,0.35); border-radius:16px; padding:16px;">
+         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+           <strong id="prevTitle" style="color:#38bdf8; font-size:14px;"></strong>
+           <button onclick="document.getElementById('livePreviewBox').style.display='none'" style="background:none; border:none; color:#94a3b8; cursor:pointer; font-size:14px;">✕ Скрыть</button>
+         </div>
+         <p id="prevDesc" style="font-size:13px; color:#cbd5e1; margin-bottom:12px;"></p>
+         <img id="prevImg" src="" alt="Предпросмотр" style="display:none; width:100%; max-height:320px; object-fit:contain; border-radius:12px; border:1px solid rgba(255,255,255,0.1);" onload="this.style.display='block'" onerror="this.style.display='none'" />
+       </div>
+</div>
+
+        <div class="app-footer">
+          <span>ЛКМ — переключить модуль • Живое демо интерфейса</span>
+          <button class="expand-btn" id="expandBtn" onclick="toggleExpand()">Развернуть ⌄</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section" id="features">
+  <div class="sec-head">
+    <h2>Всё необходимое для вашего сервера</h2>
+    <p>Продуманный функционал без перегруженных меню — от простых обращений до многоуровневых анкет.</p>
+  </div>
+  <div class="grid-3">
+    <div class="card">
+      <div class="icon">⚡</div>
+      <h3>Components V2 из коробки</h3>
+      <p>Создавайте современные карточки с текстом слева, кнопками справа, разделительными линиями и нижними рядами кнопок.</p>
+    </div>
+    <div class="card">
+      <div class="icon">📝</div>
+      <h3>Анкеты и наборы</h3>
+      <p>Модальные формы до 5 вопросов, отправка заявок в ветки, отдельные каналы или прямо в канал рассмотрения персонала.</p>
+    </div>
+    <div class="card">
+      <div class="icon">📄</div>
+      <h3>Авто-транскрипты и логи</h3>
+      <p>При закрытии тикета бот сохраняет полную переписку в .txt файл, отправляет её в логи и запрашивает оценку у игрока.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🛡️</div>
+      <h3>Защита от рейдов и флуда</h3>
+      <p>Встроенный анти-спам, чёрные списки по разделам, лимит одновременных тикетов и защита от кликеров.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🎭</div>
+      <h3>Кнопки-роли и IP-бейджи</h3>
+      <p>Выдача и снятие ролей в один клик, кнопки-ссылки и информационные плашки для IP сервера или статуса.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🌍</div>
+      <h3>Русский и English</h3>
+      <p>Мгновенное переключение языка интерфейса сервера в центре настроек без перезапуска панелей.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="commands" style="padding-top: 10px;">
+  <div class="sec-head">
+    <h2>Основные команды бота</h2>
+    <p>Все настройки сгруппированы в интуитивные интерактивные панели с живым предпросмотром.</p>
+  </div>
+  <div class="grid-3">
+    <div class="card">
+      <span class="cmd-badge">/ticket_create</span>
+      <h3>Конструктор тикет-панелей</h3>
+      <p>Создание и редактирование панелей обращения, наборов и жалоб с настройкой вопросов и ролей модераторов.</p>
+    </div>
+    <div class="card">
+      <span class="cmd-badge">/embed</span>
+      <h3>Центр оформления постов</h3>
+      <p>Конструктор панелей Components V2, кнопок под сообщениями, выпадающих меню и импорт JSON.</p>
+    </div>
+    <div class="card">
+      <span class="cmd-badge">/ticket_setting</span>
+      <h3>Единый центр настроек</h3>
+      <p>Управление правами персонала, каналами логов, лимитами, чёрным списком, языком и авто-закрытием.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="premium" style="padding-top: 10px;">
+  <div class="sec-head">
+    <h2>Тарифы Vexy • Ticket</h2>
+    <p>Начните бесплатно и расширьте возможности оформления и аналитики с подпиской Premium.</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="price-card">
+      <h3 style="font-size:22px; margin-bottom:6px;">Бесплатный</h3>
+      <p style="color:var(--muted); font-size:14px;">Базовый набор для старта любого сервера</p>
+      <div style="font-size:34px; font-weight:800; margin:16px 0;">0 ₽ <span style="font-size:14px; font-weight:500; color:var(--muted);">/ навсегда</span></div>
+      <ul>
+        <li>Тикеты в ветках и отдельных каналах</li>
+        <li>Модальные анкеты и сохранение .txt логов</li>
+        <li>Кнопки-роли, ссылки и выпадающие меню</li>
+        <li>Анти-спам, лимиты и чёрные списки</li>
+      </ul>
+      <a href="https://discord.com/oauth2/authorize?client_id=1584950569657958522&permissions=8&integration_type=0&scope=bot+applications.commands" target="_blank" class="btn-ghost" style="width:100%; justify-content:center;">Добавить на сервер</a>
+    </div>
+
+    <div class="price-card prem">
+      <span class="prem-tag">Популярный выбор</span>
+      <h3 style="font-size:22px; margin-bottom:6px;">Vexy • Ticket Premium</h3>
+      <p style="color:var(--muted); font-size:14px;">Максимум визуала, автоматизации и статистики</p>
+      <div style="font-size:34px; font-weight:800; margin:16px 0; color:var(--accent-dark);">Premium <span style="font-size:14px; font-weight:500; color:var(--muted);">/ сервер</span></div>
+      <ul>
+        <li>Живой конструктор панелей Components V2</li>
+        <li>Свой аватар, баннер и ник бота на сервере</li>
+        <li>Авто-роли, авто-закрытие и авто-архивация</li>
+        <li>Рейтинг модераторов (/ticket_stats) и история</li>
+      </ul>
+      <a href="https://discord.gg/bZfzPpHAay" target="_blank" class="btn-dark" style="width:100%; justify-content:center; background:linear-gradient(135deg,#00b8d4,#0284c7);">Оформить в Discord →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-wrap">
+    <div>© 2026 <strong>Vexy • Ticket</strong>. Все права защищены.</div>
+    <div class="foot-links">
+      <a href="terms.html">Terms of Service</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="https://discord.gg/bZfzPpHAay" target="_blank">Discord поддержки</a>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-bg" id="legalModal" onclick="if(event.target===this) closeLegal()">
+  <div class="modal-box">
+    <button class="close-modal" onclick="closeLegal()">✕</button>
+    <div id="legalContent"></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
