@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Конструктор Embed & Components V2 — Vexy • Ticket</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .builder-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 22px; align-items: start; }
+    .panel-box { background: var(--surface); backdrop-filter: blur(16px); border: 1px solid var(--border); border-radius: 20px; padding: 24px; }
+    .mode-switch { display: flex; gap: 10px; margin-bottom: 18px; }
+    .mode-btn { flex: 1; padding: 10px; border-radius: 12px; border: 1px solid var(--border); background: rgba(255,255,255,0.06); color: #fff; font-weight: 600; cursor: pointer; }
+    .mode-btn.active { background: linear-gradient(135deg, #38bdf8, #0284c7); border-color: transparent; }
+    .field-grp { margin-bottom: 14px; }
+    .field-grp label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+    .inp { width: 100%; background: rgba(11, 17, 30, 0.75); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; color: #fff; font-size: 14px; font-family: inherit; }
+    .inp:focus { outline: none; border-color: var(--accent); }
+    textarea.inp { min-height: 76px; resize: vertical; }
+    .sec-item { background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+    .sec-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .dc-box { background: #2b2d31; border-radius: 14px; padding: 16px; border: 1px solid #1e1f22; font-family: 'Inter', sans-serif; }
+    .dc-v2 { background: #2b2d31; border-left: 4px solid #00b8d4; border-radius: 10px; padding: 14px 16px; border-top: 1px solid #3f4147; border-right: 1px solid #3f4147; border-bottom: 1px solid #3f4147; }
+    .dc-sec { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 8px 0; }
+    .dc-div { height: 1px; background: #3f4147; margin: 8px 0; }
+    .dc-btn { padding: 7px 14px; border-radius: 6px; font-size: 13px; font-weight: 600; color: #fff; border: none; white-space: nowrap; }
+    .dc-btn.primary { background: #5865f2; }
+    .dc-btn.secondary { background: #4e5058; }
+    .dc-btn.success { background: #248046; }
+    .dc-btn.danger { background: #da373c; }
+    .dc-bottom-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    @media (max-width: 900px) { .builder-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <a href="index.html" class="brand"><div class="brand-icon">VT</div><span>Vexy • Ticket</span></a>
+    <div style="display:flex; gap:10px;">
+      <a href="index.html" class="btn-ghost">← На главную</a>
+      <a href="https://discord.com" target="_blank" class="btn-dark">Добавить бота →</a>
+    </div>
+  </div>
+</header>
+
+<section class="section" style="padding-top: 36px;">
+  <div class="sec-head" style="margin-bottom: 28px;">
+    <h2>Визуальный конструктор постов</h2>
+    <p>Соберите панель Components V2 или классический Embed, скопируйте JSON и вставьте в <strong>/embed → Импорт JSON</strong> на своём сервере.</p>
+  </div>
+
+  <div class="builder-grid">
+    <div class="panel-box">
+      <div class="mode-switch">
+        <button class="mode-btn active" id="mV2" onclick="setMode('v2')">⭐ Components V2 (Панель)</button>
+        <button class="mode-btn" id="mEmb" onclick="setMode('embed')">🎨 Классический Embed</button>
+      </div>
+
+      <div id="formV2">
+        <div class="field-grp">
+          <label>Шапка контейнера (поддерживает ## Заголовок)</label>
+          <textarea class="inp" id="v2Header" oninput="renderPreview()">## Уведомления и заявки
+Выберите нужный раздел ниже:</textarea>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin: 14px 0 10px;">
+          <strong style="font-size:14px;">Блоки внутри контейнера</strong>
+          <div style="display:flex; gap:6px;">
+            <button class="btn-ghost" style="padding:6px 12px; font-size:12px;" onclick="addV2Block('link')">+ Ссылка</button>
+            <button class="btn-ghost" style="padding:6px 12px; font-size:12px;" onclick="addV2Block('ticket')">+ Тикет</button>
+            <button class="btn-ghost" style="padding:6px 12px; font-size:12px;" onclick="addV2Block('text')">+ Текст</button>
+          </div>
+        </div>
+        <div id="v2BlocksList"></div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin: 16px 0 10px;">
+          <strong style="font-size:14px;">Нижний ряд кнопок (до 5 шт.)</strong>
+          <button class="btn-ghost" style="padding:6px 12px; font-size:12px;" onclick="addBottomBtn()">+ Кнопка вниз</button>
+        </div>
+        <div id="v2BottomList"></div>
+
+        <div class="sec-row" style="margin-top:12px;">
+          <div class="field-grp">
+            <label>Мелкий подвал снизу</label>
+            <input class="inp" id="v2Footer" placeholder="Vexy • Ticket" oninput="renderPreview()" />
+          </div>
+          <div class="field-grp">
+            <label>Разделительные линии</label>
+            <select class="inp" id="v2Dividers" onchange="renderPreview()">
+              <option value="true" selected>Включены (ВКЛ)</option>
+              <option value="false">Выключены (ВЫКЛ)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div id="formEmbed" style="display:none;">
+        <div class="field-grp">
+          <label>Текст над рамкой (Content)</label>
+          <input class="inp" id="embContent" placeholder="Например: @everyone Новое объявление!" oninput="renderPreview()" />
+        </div>
+        <div class="sec-row">
+          <div class="field-grp">
+            <label>Заголовок Embed</label>
+            <input class="inp" id="embTitle" value="Добро пожаловать на сервер!" oninput="renderPreview()" />
+          </div>
+          <div class="field-grp">
+            <label>Цвет полоски (HEX)</label>
+            <input class="inp" type="color" id="embColor" value="#00b8d4" style="height:42px; padding:4px;" oninput="renderPreview()" />
+          </div>
+        </div>
+        <div class="field-grp">
+          <label>Основной текст (Description)</label>
+          <textarea class="inp" id="embDesc" oninput="renderPreview()">Используйте кнопки ниже, чтобы открыть тикет или подать заявку.</textarea>
+        </div>
+        <div class="sec-row">
+          <div class="field-grp">
+            <label>Большая картинка снизу (URL)</label>
+            <input class="inp" id="embImg" placeholder="https://..." oninput="renderPreview()" />
+          </div>
+          <div class="field-grp">
+            <label>Миниатюра справа (URL)</label>
+            <input class="inp" id="embThumb" placeholder="https://..." oninput="renderPreview()" />
+          </div>
+        </div>
+        <div class="field-grp">
+          <label>Подпись внизу (Footer)</label>
+          <input class="inp" id="embFooter" value="Vexy • Ticket" oninput="renderPreview()" />
+        </div>
+      </div>
+    </div>
+
+    <div class="panel-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <strong style="font-size:15px;">👁️ Живой предпросмотр в Discord</strong>
+        <span style="font-size:12px; color:var(--accent);">Обновляется мгновенно</span>
+      </div>
+
+      <div class="dc-box" id="dcPreview"></div>
+
+      <div style="margin-top:18px; display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn-dark" style="flex:1; justify-content:center;" onclick="copyJson()">📋 Скопировать JSON для /embed</button>
+      </div>
+      <p id="copyStatus" style="font-size:12px; color:#10b981; margin-top:8px; display:none;">✅ JSON скопирован! Вставьте его в команду <strong>/embed → Импорт JSON</strong> в Discord.</p>
+
+      <div class="field-grp" style="margin-top:14px;">
+        <label>Сгенерированный JSON-код</label>
+        <textarea class="inp" id="jsonOutput" readonly style="min-height:130px; font-family:monospace; font-size:12px; color:#7dd3fc;"></textarea>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  let mode = 'v2';
+  let v2Blocks = [
+    { type: 'link', text: '## Обновления\nПолучать уведомления об обновлениях бота', btn_label: 'Канал', style: 'secondary', url: 'https://discord.gg' },
+    { type: 'ticket', text: '## Поддержка\nСоздать обращение в службу поддержки', btn_label: 'Открыть', style: 'primary', purpose: 'appeals', category: 'Обращение' }
+  ];
+  let bottomButtons = [
+    { type: 'ticket', btn_label: 'Тестер', style: 'secondary', purpose: 'recruitment', category: 'Тестер' },
+    { type: 'ticket', btn_label: 'Актёр', style: 'secondary', purpose: 'recruitment', category: 'Актёр' }
+  ];
+
+  function setMode(m) {
+    mode = m;
+    document.getElementById('mV2').classList.toggle('active', m === 'v2');
+    document.getElementById('mEmb').classList.toggle('active', m === 'embed');
+    document.getElementById('formV2').style.display = m === 'v2' ? 'block' : 'none';
+    document.getElementById('formEmbed').style.display = m === 'embed' ? 'block' : 'none';
+    renderPreview();
+  }
+
+  function addV2Block(type) {
+    if (v2Blocks.length >= 10) return;
+    if (type === 'text') v2Blocks.push({ type: 'text', text: '## Заголовок блока\nОписание раздела без кнопки' });
+    else if (type === 'link') v2Blocks.push({ type: 'link', text: '## Ссылка\nОписание ссылки', btn_label: 'Перейти', style: 'secondary', url: 'https://discord.gg' });
+    else v2Blocks.push({ type: 'ticket', text: '## Заявка\nНажмите кнопку справа', btn_label: 'Подать', style: 'primary', purpose: 'appeals', category: 'Обращение' });
+    renderV2Editors();
+    renderPreview();
+  }
+
+  function addBottomBtn() {
+    if (bottomButtons.length >= 5) return;
+    bottomButtons.push({ type: 'ticket', btn_label: 'Кнопка', style: 'secondary', purpose: 'recruitment', category: 'Заявка' });
+    renderV2Editors();
+    renderPreview();
+  }
+
+  function renderV2Editors() {
+    const bWrap = document.getElementById('v2BlocksList');
+    bWrap.innerHTML = v2Blocks.map((b, i) => `
+      <div class="sec-item">
+        <div style="display:flex; justify-content:space-between; font-size:12px; color:#38bdf8; margin-bottom:6px;">
+          <span>Блок #${i + 1} (${b.type === 'text' ? 'Только текст' : b.type === 'link' ? 'Ссылка' : 'Тикет'})</span>
+          <button onclick="v2Blocks.splice(${i},1); renderV2Editors(); renderPreview();" style="background:none; border:none; color:#f87171; cursor:pointer;">Удалить</button>
+        </div>
+        <textarea class="inp" style="min-height:54px;" oninput="v2Blocks[${i}].text=this.value; renderPreview();">${b.text}</textarea>
+        ${b.type !== 'text' ? `
+          <div class="sec-row">
+            <input class="inp" value="${b.btn_label || ''}" placeholder="Текст кнопки" oninput="v2Blocks[${i}].btn_label=this.value; renderPreview();" />
+            ${b.type === 'link'
+              ? `<input class="inp" value="${b.url || ''}" placeholder="https://..." oninput="v2Blocks[${i}].url=this.value; renderPreview();" />`
+              : `<select class="inp" onchange="v2Blocks[${i}].style=this.value; renderPreview();">
+                  <option value="primary" ${b.style==='primary'?'selected':''}>Синяя кнопка</option>
+                  <option value="success" ${b.style==='success'?'selected':''}>Зелёная кнопка</option>
+                  <option value="secondary" ${b.style==='secondary'?'selected':''}>Серая кнопка</option>
+                  <option value="danger" ${b.style==='danger'?'selected':''}>Красная кнопка</option>
+                </select>`
+            }
+          </div>
+        ` : ''}
+      </div>
+    `).join('');
+
+    const botWrap = document.getElementById('v2BottomList');
+    botWrap.innerHTML = bottomButtons.map((b, i) => `
+      <div class="sec-item" style="display:flex; gap:8px; align-items:center;">
+        <input class="inp" value="${b.btn_label || ''}" placeholder="Текст кнопки" oninput="bottomButtons[${i}].btn_label=this.value; renderPreview();" />
+        <select class="inp" style="max-width:140px;" onchange="bottomButtons[${i}].style=this.value; renderPreview();">
+          <option value="secondary" ${b.style==='secondary'?'selected':''}>Серая</option>
+          <option value="primary" ${b.style==='primary'?'selected':''}>Синяя</option>
+          <option value="success" ${b.style==='success'?'selected':''}>Зелёная</option>
+        </select>
+        <button onclick="bottomButtons.splice(${i},1); renderV2Editors(); renderPreview();" style="background:none; border:none; color:#f87171; cursor:pointer; font-size:16px;">✕</button>
+      </div>
+    `).join('');
+  }
+
+  function formatMd(txt) {
+    return (txt || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+      .replace(/^## (.+)$/gm, '<div style="font-size:18px; font-weight:800; color:#fff; margin-bottom:2px;">$1</div>')
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\n/g, '<br>');
+  }
+
+  function renderPreview() {
+    const prev = document.getElementById('dcPreview');
+    const out = document.getElementById('jsonOutput');
+
+    if (mode === 'v2') {
+      const header = document.getElementById('v2Header').value;
+      const footer = document.getElementById('v2Footer').value;
+      const divs = document.getElementById('v2Dividers').value === 'true';
+
+      let html = `<div class="dc-v2">`;
+      if (header.trim()) html += `<div>${formatMd(header)}</div>` + (divs ? `<div class="dc-div"></div>` : '');
+      v2Blocks.forEach((b, idx) => {
+        if (b.type === 'text') html += `<div style="padding:4px 0; font-size:14px; color:#dbdee1;">${formatMd(b.text)}</div>`;
+        else html += `<div class="dc-sec"><div style="font-size:14px; color:#dbdee1;">${formatMd(b.text)}</div><button class="dc-btn ${b.type==='link'?'secondary':b.style}">${b.btn_label || 'Открыть'}${b.type==='link'?' ↗':''}</button></div>`;
+        if (divs && idx < v2Blocks.length - 1) html += `<div class="dc-div"></div>`;
+      });
+      if (bottomButtons.length) {
+        if (divs && v2Blocks.length) html += `<div class="dc-div"></div>`;
+        html += `<div class="dc-bottom-row">` + bottomButtons.map(b => `<button class="dc-btn ${b.style}">${b.btn_label || 'Кнопка'}</button>`).join('') + `</div>`;
+      }
+      if (footer.trim()) html += (divs ? `<div class="dc-div"></div>` : '') + `<div style="font-size:12px; color:#949ba4; margin-top:4px;">${footer}</div>`;
+      html += `</div>`;
+      prev.innerHTML = html;
+
+      out.value = JSON.stringify({
+        vexy_v2: true,
+        header: header.trim(),
+        footer: footer.trim(),
+        dividers: divs,
+        sections: v2Blocks.map(b => ({ ...b, questions: ["Ваше имя, никнейм и возраст:"] })),
+        bottom_buttons: bottomButtons.map(b => ({ ...b, questions: ["Ваше имя, никнейм и возраст:"] }))
+      }, null, 2);
+    } else {
+      const content = document.getElementById('embContent').value;
+      const title = document.getElementById('embTitle').value;
+      const desc = document.getElementById('embDesc').value;
+      const color = document.getElementById('embColor').value;
+      const img = document.getElementById('embImg').value;
+      const thumb = document.getElementById('embThumb').value;
+      const footer = document.getElementById('embFooter').value;
+
+      prev.innerHTML = `
+        ${content ? `<div style="color:#dbdee1; font-size:14px; margin-bottom:8px;">${formatMd(content)}</div>` : ''}
+        <div style="background:#2b2d31; border-left:4px solid ${color}; border-radius:6px; padding:12px 14px; display:flex; justify-content:space-between; gap:12px;">
+          <div style="flex:1;">
+            ${title ? `<div style="font-weight:700; color:#fff; margin-bottom:6px;">${title}</div>` : ''}
+            ${desc ? `<div style="font-size:14px; color:#dbdee1; line-height:1.45;">${formatMd(desc)}</div>` : ''}
+            ${img ? `<img src="${img}" style="max-width:100%; border-radius:8px; margin-top:10px;" onerror="this.style.display='none'">` : ''}
+            ${footer ? `<div style="font-size:12px; color:#949ba4; margin-top:10px;">${footer}</div>` : ''}
+          </div>
+          ${thumb ? `<img src="${thumb}" style="width:72px; height:72px; border-radius:8px; object-fit:cover;" onerror="this.style.display='none'">` : ''}
+        </div>
+      `;
+
+      const embObj = { title, description: desc, color: parseInt(color.replace('#',''), 16) };
+      if (img) embObj.image = { url: img };
+      if (thumb) embObj.thumbnail = { url: thumb };
+      if (footer) embObj.footer = { text: footer };
+      out.value = JSON.stringify({ content: content || null, embeds: [embObj] }, null, 2);
+    }
+  }
+
+  function copyJson() {
+    const out = document.getElementById('jsonOutput');
+    out.select();
+    navigator.clipboard.writeText(out.value);
+    const st = document.getElementById('copyStatus');
+    st.style.display = 'block';
+    setTimeout(() => st.style.display = 'none', 4000);
+  }
+
+  renderV2Editors();
+  renderPreview();
+</script>
+</body>
+</html>
